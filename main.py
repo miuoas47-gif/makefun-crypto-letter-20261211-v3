@@ -26,8 +26,14 @@ def validate(text):
         )
     if text != text.strip():
         raise ValueError("letter must not have leading or trailing whitespace")
+    if "\n" in text or "\r" in text:
+        raise ValueError("letter must be a single line (no embedded newlines)")
     if not text.startswith("Dear future me,"):
         raise ValueError("letter must open with 'Dear future me,'")
+    if "lesson" not in text.lower():
+        raise ValueError("letter must name its one lesson")
+    if text[-1] not in ".!?":
+        raise ValueError("letter must end with terminal punctuation")
     return True
 
 
